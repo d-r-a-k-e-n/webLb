@@ -3,223 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-    <title>Trafico</title>
+    <title>LB-3</title>
   </head>
   <body>
-    <header class="header">
-      <div class="header__bar container">
-        <a class="header__logo" href="#" aria-label="Trafico logo">
-          <svg width="160" height="38" aria-hidden="true">
-            <use href="./img/sprite.svg#logo"></use>
-          </svg>
-        </a>
-
-        <input class="header__checkbox" type="checkbox" id="menu-toggle" />
-        <label
-          class="header__burger"
-          for="menu-toggle"
-          aria-label="Toggle menu"
-        >
-          <span></span>
-        </label>
-
-        <nav class="header__nav" aria-label="Main navigation">
-          <ul class="nav">
-            <li class="nav__item">
-              <a class="nav__link" href="#about">ABOUT</a>
-            </li>
-            <li class="nav__item">
-              <a class="nav__link" href="#how-to">HOW TO</a>
-            </li>
-            <li class="nav__item">
-              <a class="nav__link" href="#faqs">FAQS</a>
-            </li>
-            <li class="nav__item">
-              <a class="btn" href="#contact">CONTACT US</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero container">
-        <div class="hero__content">
-          <h1 class="hero__title">Your awesome traffic permit consultant.</h1>
-          <a class="btn hero__cta" href="#how-to">
-            GET STARTED
-            <svg class="hero__arrow" width="30" height="13" aria-hidden="true">
-              <use href="./img/sprite.svg#arrow"></use>
-            </svg>
-          </a>
-        </div>
-        <img
-          class="hero__car"
-          src="./img/car.png"
-          alt=""
-          width="811"
-          height="395"
-        />
-        <img
-          class="hero__scene"
-          src="./img/background.png"
-          alt="Delivery courier handing a package to a customer"
-          width="1469"
-          height="951"
-        />
-      </section>
-
-      <section class="about" id="about">
-        <div class="about__inner container">
-          <div>
-            <h2 class="section-title">ABOUT US</h2>
-            <p class="text about__text">
-              The occupational traffic permit is one of the most important
-              things in the company when carrying out freight transport. In
-              fact, it is a prerequisite for doing business traffic at all.
-            </p>
-            <blockquote class="about__callout">
-              How do you do when you need to obtain a commercial traffic permit
-              for freight transport to your business?
-            </blockquote>
-          </div>
-          <img
-            class="about__image"
-            src="./img/about-us.png"
-            alt="Courier with clipboard standing next to a delivery truck and boxes"
-            width="576"
-            height="480"
-          />
-        </div>
-      </section>
-
-      <section class="apply" id="how-to">
-        <div class="apply__inner container">
-          <img
-            class="apply__image"
-            src="./img/how-to.png"
-            alt="Support specialist with headset working at a desk"
-            width="620"
-            height="567"
-          />
-          <div class="apply__content">
-            <h2 class="section-title">HOW TO APPLY</h2>
-            <p class="text">
-              When applying for a traffic permit, there are certain requirements
-              that you must meet that are included in the examination:
-              requirements for professional knowledge, solid establishment, good
-              reputation and financial resources. Important to remember is to
-              confirm your application for a traffic permit by the company's
-              company signer or CEO.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="clients" id="faqs">
-        <div class="clients__inner container">
-          <h2 class="section-title section-title--center">FAQ</h2>
-          <h3 class="clients__title">Our Awesome Clients</h3>
-
-          <ul class="clients__list">
-            <li class="client-card">
-              <p class="text">
-                Yes, you will need to have the land owner sign the permit
-                application as the Permittee, and you sign the permit as the
-                Applicant or Agent for the Permittee.
-              </p>
-              <div class="client-card__author">
-                <img
-                  class="client-card__avatar"
-                  src="./img/avatar.jpg"
-                  alt=""
-                  width="56"
-                  height="56"
-                />
-                <p class="client-card__name">Isak Pettersson</p>
-              </div>
-            </li>
-            <li class="client-card">
-              <p class="text">
-                From most barricade or traffic control companies located in the
-                phone book. They employ certified Traffic Control Supervisors
-                (TCS) who can generate and certify the traffic control plan.
-              </p>
-              <div class="client-card__author">
-                <img
-                  class="client-card__avatar"
-                  src="./img/avatar.jpg"
-                  alt=""
-                  width="56"
-                  height="56"
-                />
-                <p class="client-card__name">Simon Sandberg</p>
-              </div>
-            </li>
-            <li class="client-card">
-              <p class="text">
-                An A-Line, or access restriction deed is a property right that
-                has been obtained by CDOT for the sole purpose of prohibiting
-                direct access to a specific state highway.
-              </p>
-              <div class="client-card__author">
-                <img
-                  class="client-card__avatar"
-                  src="./img/avatar.jpg"
-                  alt=""
-                  width="56"
-                  height="56"
-                />
-                <p class="client-card__name">Isak Pettersson</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer" id="contact">
-      <div class="footer__inner container">
-        <p class="footer__copy">Copyright &copy; 2026</p>
-
-        <a class="footer__logo" href="#" aria-label="Trafico home">
-          <svg width="160" height="38" aria-hidden="true">
-            <use href="./img/sprite.svg#logo"></use>
-          </svg>
-        </a>
-
-        <ul class="footer__socials">
-          <li>
-            <a class="footer__socials-link" href="#" aria-label="Facebook">
-              <svg width="36" height="36" aria-hidden="true">
-                <use href="./img/sprite.svg#facebook"></use>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="footer__socials-link" href="#" aria-label="Twitter">
-              <svg width="36" height="36" aria-hidden="true">
-                <use href="./img/sprite.svg#twitter"></use>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="footer__socials-link" href="#" aria-label="Instagram">
-              <svg width="36" height="36" aria-hidden="true">
-                <use href="./img/sprite.svg#instagram"></use>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </footer>
+    <div class="main">
+      <form>
+        <input type="text" id="title" placeholder="Search by title" />
+        <select id="sort">
+          <option value="default">Default</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+        <button type="submit" id="search">Search</button>
+      </form>
+      <p class="total">Total price: <span id="total-price">0</span>$</p>
+      <div class="items" id="items"></div>
+    </div>
+    <script type="module" src="script.js"></script>
   </body>
 </html>

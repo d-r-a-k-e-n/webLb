@@ -1,5 +1,67 @@
-@import url("./css/base.css");
-@import url("./css/header.css");
-@import url("./css/sections.css");
-@import url("./css/animations.css");
-@import url("./css/responsive.css");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main {
+  padding: 20px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.total {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px;
+  gap: 10px;
+}
+
+.card__img {
+  width: 300px;
+  object-fit: cover;
+}
+
+.card__button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+.card__button:hover {
+  background-color: black;
+  color: white;
+}
+
+.card__button.edit {
+  background-color: green;
+  color: white;
+}
+
+.card__button.delete {
+  background-color: red;
+  color: white;
+}
