@@ -1,0 +1,14 @@
+[
+  {
+    "id": 2,
+    "title": "The Lord of the Rings",
+    "description": "The Lord of the Rings is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Lord of the Rings trilogy.",
+    "price": 432
+  },
+  {
+    "id": 6,
+    "title": "The Two Towers",
+    "description": "The Two Towers is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Two Towers trilogy.",
+    "price": 641
+  }
+]
