@@ -1,51 +1,14 @@
 [
   {
-    "id": 1,
-    "title": "Harry Potter",
-    "description": "Harry Potter is a wizard who is the main character in the Harry Potter series. He is a student at Hogwarts School of Witchcraft and Wizardry and is known for his courage and his ability to speak to snakes.",
-    "price": 100,
-    "image": "https://media.istockphoto.com/id/495477978/photo/open-book.jpg?s=612x612&w=0&k=20&c=vwJ6__M7CVPdjkQFUv9j2pr7QJiQ9bWW_5jXjR9TcjY="
-  },
-  {
     "id": 2,
     "title": "The Lord of the Rings",
     "description": "The Lord of the Rings is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Lord of the Rings trilogy.",
     "price": 432
   },
   {
-    "id": 3,
-    "title": "The Hobbit",
-    "description": "The Hobbit is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Hobbit trilogy.",
-    "price": 562
-  },
-  {
-    "id": 4,
-    "title": "The Silmarillion",
-    "description": "The Silmarillion is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Silmarillion trilogy.",
-    "price": 973
-  },
-  {
-    "id": 5,
-    "title": "The Fellowship of the Ring",
-    "description": "The Fellowship of the Ring is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Fellowship of the Ring trilogy.",
-    "price": 234.23
-  },
-  {
     "id": 6,
     "title": "The Two Towers",
     "description": "The Two Towers is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Two Towers trilogy.",
     "price": 641
-  },
-  {
-    "id": 7,
-    "title": "The Return of the King",
-    "description": "The Return of the King is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Return of the King trilogy.",
-    "price": 73
-  },
-  {
-    "id": 8,
-    "title": "The Lord of the Rings",
-    "description": "The Lord of the Rings is a fantasy novel by J.R.R. Tolkien. It is the first volume of The Lord of the Rings trilogy.",
-    "price": 742
   }
 ]
