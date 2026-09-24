@@ -6,13 +6,74 @@
 
 .main {
   padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-form {
+.nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.nav a {
+  color: black;
+  font-weight: bold;
+}
+
+.page-title {
+  margin-bottom: 20px;
+}
+
+form,
+#search-form {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 16px;
+}
+
+.book-form {
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.book-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.book-form input,
+.book-form textarea {
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+a.card__button {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  color: inherit;
+}
+
+.card__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card__footer {
+  display: flex;
+  gap: 10px;
 }
 
 .total {
