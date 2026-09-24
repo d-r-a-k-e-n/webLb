@@ -1,4 +1,4 @@
-import { getAllBooks } from "./storage.js";
+import { getAllBooks, deleteBook } from "./api.js";
 
 const items = document.getElementById("items");
 const title = document.getElementById("title");
@@ -9,7 +9,12 @@ const totalPrice = document.getElementById("total-price");
 const DEFAULT_IMAGE =
   "https://media.istockphoto.com/id/495477978/photo/open-book.jpg?s=612x612&w=0&k=20&c=vwJ6__M7CVPdjkQFUv9j2pr7QJiQ9bWW_5jXjR9TcjY=";
 
-const data = await getAllBooks();
+let data = [];
+
+async function loadData() {
+  data = await getAllBooks();
+  updateList();
+}
 
 function getFilteredData() {
   const query = title.value.toLowerCase().trim();
@@ -39,7 +44,7 @@ function renderItems(list) {
 
   list.forEach((item) => {
     items.innerHTML += `
-      <div class="card">
+      <div class="card" data-id="${item.id}">
           <img src="${item.image || DEFAULT_IMAGE}" alt="${item.title}" class="card__img">
           <h2>${item.title}</h2>
           <p>Description: ${item.description}</p>
@@ -47,7 +52,7 @@ function renderItems(list) {
 
           <div class="card__footer">
               <a href="pages/edit.html?id=${item.id}" class="card__button edit">Edit</a>
-              <button type="button" class="card__button delete" disabled title="Delete is not required for this lab">Delete</button>
+              <button type="button" class="card__button delete" data-id="${item.id}">Delete</button>
           </div>
       </div>
     `;
@@ -65,4 +70,23 @@ searchForm.addEventListener("submit", (e) => {
 
 sort.addEventListener("change", updateList);
 
-updateList();
+items.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".delete");
+  if (!btn) return;
+
+  const id = btn.dataset.id;
+  if (!confirm("Delete this book?")) return;
+
+  try {
+    await deleteBook(id);
+    await loadData();
+  } catch {
+    alert("Failed to delete book.");
+  }
+});
+
+try {
+  await loadData();
+} catch {
+  alert("Failed to load books. Start the server with: npm start");
+}

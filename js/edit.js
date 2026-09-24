@@ -1,4 +1,4 @@
-import { getBookById, validateBookForm } from "./storage.js";
+import { getBookById, updateBook, validateBookForm } from "./api.js";
 
 const form = document.getElementById("book-form");
 const params = new URLSearchParams(window.location.search);
@@ -8,28 +8,36 @@ if (!id) {
   alert("Book id is missing.");
   window.location.href = "../index.html";
 } else {
-  const book = await getBookById(id);
+  try {
+    const book = await getBookById(id);
 
-  if (!book) {
-    alert("Book not found.");
-    window.location.href = "../index.html";
-  } else {
-    form.id.value = book.id;
-    form.title.value = book.title;
-    form.description.value = book.description;
-    form.price.value = book.price;
-    form.image.value = book.image || "";
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const data = validateBookForm(form);
-      if (!data) return;
-
-      // Update operation is not required for this lab —
-      // only form validation and the Edit page UI.
-      alert("Form is valid. Update is not required for this lab.");
+    if (!book) {
+      alert("Book not found.");
       window.location.href = "../index.html";
-    });
+    } else {
+      form.id.value = book.id;
+      form.title.value = book.title;
+      form.description.value = book.description;
+      form.price.value = book.price;
+      form.image.value = book.image || "";
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const data = validateBookForm(form);
+        if (!data) return;
+
+        try {
+          await updateBook(id, data);
+          alert("Book updated successfully!");
+          window.location.href = "../index.html";
+        } catch {
+          alert("Failed to update book.");
+        }
+      });
+    }
+  } catch {
+    alert("Failed to load book.");
+    window.location.href = "../index.html";
   }
 }
