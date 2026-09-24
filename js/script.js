@@ -1,16 +1,15 @@
+import { getAllBooks } from "./storage.js";
+
 const items = document.getElementById("items");
 const title = document.getElementById("title");
 const sort = document.getElementById("sort");
-const search = document.getElementById("search");
+const searchForm = document.getElementById("search-form");
 const totalPrice = document.getElementById("total-price");
 
+const DEFAULT_IMAGE =
+  "https://media.istockphoto.com/id/495477978/photo/open-book.jpg?s=612x612&w=0&k=20&c=vwJ6__M7CVPdjkQFUv9j2pr7QJiQ9bWW_5jXjR9TcjY=";
 
-async function getData() {
-  const res = await fetch("data.json");
-  return res.json();
-}
-
-const data = await getData();
+const data = await getAllBooks();
 
 function getFilteredData() {
   const query = title.value.toLowerCase().trim();
@@ -41,14 +40,14 @@ function renderItems(list) {
   list.forEach((item) => {
     items.innerHTML += `
       <div class="card">
-          <img src="${item.image || "https://media.istockphoto.com/id/495477978/photo/open-book.jpg?s=612x612&w=0&k=20&c=vwJ6__M7CVPdjkQFUv9j2pr7QJiQ9bWW_5jXjR9TcjY="}" alt="${item.title}" class="card__img">
+          <img src="${item.image || DEFAULT_IMAGE}" alt="${item.title}" class="card__img">
           <h2>${item.title}</h2>
           <p>Description: ${item.description}</p>
           <p>Price: ${item.price}$</p>
 
           <div class="card__footer">
-              <button class="card__button edit">Edit</button>
-              <button class="card__button delete">Delete</button>
+              <a href="pages/edit.html?id=${item.id}" class="card__button edit">Edit</a>
+              <button type="button" class="card__button delete" disabled title="Delete is not required for this lab">Delete</button>
           </div>
       </div>
     `;
@@ -59,18 +58,11 @@ function updateList() {
   renderItems(getFilteredData());
 }
 
-search.addEventListener("click", (e) => {
+searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   updateList();
 });
 
 sort.addEventListener("change", updateList);
-
-title.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    updateList();
-  }
-});
 
 updateList();

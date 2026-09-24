@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <title>Create book</title>
+  </head>
+  <body>
+    <div class="main">
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="create.html">Create</a>
+      </nav>
+
+      <h1 class="page-title">Create book</h1>
+
+      <form id="book-form" class="book-form" novalidate>
+        <label>
+          Title
+          <input
+            type="text"
+            id="title"
+            name="title"
+            required
+            minlength="2"
+            maxlength="100"
+            placeholder="Book title"
+          />
+        </label>
+
+        <label>
+          Description
+          <textarea
+            id="description"
+            name="description"
+            required
+            minlength="10"
+            maxlength="1000"
+            rows="5"
+            placeholder="Book description"
+          ></textarea>
+        </label>
+
+        <label>
+          Price ($)
+          <input
+            type="number"
+            id="price"
+            name="price"
+            required
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+          />
+        </label>
+
+        <label>
+          Image URL (optional)
+          <input
+            type="url"
+            id="image"
+            name="image"
+            placeholder="https://example.com/image.jpg"
+          />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="card__button edit">Create</button>
+          <a href="../index.html" class="card__button">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="../js/create.js"></script>
+  </body>
+</html>
