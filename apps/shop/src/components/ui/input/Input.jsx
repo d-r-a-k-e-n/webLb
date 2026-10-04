@@ -1,9 +1,21 @@
-import React, { forwardRef } from 'react'; // 1. Імпортуємо forwardRef
+import { forwardRef } from 'react';
 import './input.css';
 
 const Input = forwardRef(
   (
-    { placeholder, className, name, type, pattern, required = false, title },
+    {
+      placeholder,
+      className,
+      name,
+      type,
+      pattern,
+      required = false,
+      title,
+      value,
+      onChange,
+      onBlur,
+      ...rest
+    },
     ref,
   ) => {
     return (
@@ -15,10 +27,16 @@ const Input = forwardRef(
         pattern={pattern}
         required={required}
         title={title}
-        ref={ref} // 4. Передаємо його в нативний input
+        value={value}
+        onChange={onChange}
+        onBlur={onBlur}
+        ref={ref}
+        {...rest}
       />
     );
   },
 );
+
+Input.displayName = 'Input';
 
 export default Input;

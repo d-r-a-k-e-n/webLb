@@ -1,0 +1,41 @@
+.form-field {
+  position: relative;
+  width: 100%;
+}
+
+.form-error {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  line-height: 14px;
+  color: #c0392b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.form-error--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.form-field--inline {
+  width: auto;
+}
+
+.form-field--news {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-field--news .form-error {
+  top: calc(100% + 4px);
+  white-space: normal;
+}

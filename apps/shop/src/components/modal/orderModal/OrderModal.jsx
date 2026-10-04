@@ -1,14 +1,28 @@
 import { useState } from 'react';
+import { Formik, Form, Field } from 'formik';
 import './orderModal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
+import FormError from '../../ui/formError/FormError';
 import { useCart } from '../../../context/CartContext';
 import { useToast } from '../../../context/ToastContext';
 import { checkoutService } from '../../../services/checkout.service';
+import {
+  formatPhoneForApi,
+  orderFormSchema,
+} from '../../../validation/formSchemas';
 
 function formatPrice(cents) {
   return `$${(cents / 100).toFixed(2)}`;
 }
+
+const initialValues = {
+  name: '',
+  surname: '',
+  email: '',
+  phone: '',
+  comment: '',
+};
 
 export default function OrderModal() {
   const {
@@ -19,44 +33,41 @@ export default function OrderModal() {
     removeFromCart,
     totalPrice,
   } = useCart();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const { showToast } = useToast();
 
   const onBackdropClick = (event) => {
     if (event.target.classList.contains('order-modal__backdrop')) closeCart();
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError('');
+  const handleSubmit = async (values, { setSubmitting }) => {
+    setSubmitError('');
 
     if (items.length === 0) {
-      setError('Your cart is empty');
+      setSubmitError('Your cart is empty');
+      setSubmitting(false);
       return;
     }
 
     const hasInvalidItems = items.some((item) => !item.priceId);
 
     if (hasInvalidItems) {
-      setError(
+      setSubmitError(
         'Please remove old items and add products again before checkout',
       );
+      setSubmitting(false);
       return;
     }
 
-    const formData = new FormData(event.currentTarget);
     const customer = {
-      name: formData.get('name-order'),
-      surname: formData.get('surname-order'),
-      email: formData.get('email-subscribe'),
-      phone: formData.get('phone-order'),
-      comment: formData.get('text-order'),
+      name: values.name.trim(),
+      surname: values.surname.trim(),
+      email: values.email.trim(),
+      phone: formatPhoneForApi(values.phone),
+      comment: values.comment.trim(),
     };
 
     try {
-      setIsSubmitting(true);
-
       const { url } = await checkoutService.createSession({
         items: items.map(({ priceId, quantity }) => ({ priceId, quantity })),
         customer,
@@ -65,19 +76,19 @@ export default function OrderModal() {
       });
 
       window.location.href = url;
-    } catch (submitError) {
-      console.error(submitError);
+    } catch (error) {
+      console.error(error);
       const message =
-        submitError.response?.data?.message ||
-        submitError.message ||
+        error.response?.data?.message ||
+        error.message ||
         'Failed to start payment. Please try again.';
-      setError(message);
+      setSubmitError(message);
       showToast({
         type: 'error',
         message,
       });
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
@@ -169,68 +180,110 @@ export default function OrderModal() {
             )}
           </div>
 
-          <form className="order-modal__form" onSubmit={handleSubmit}>
-            <h4 className="order-modal__form-title">Personal information</h4>
-            <fieldset className="order-modal__fieldset">
-              <label className="order-modal__form-btn">
-                <input
-                  placeholder="Name"
-                  className="order-modal__label-input user-name"
-                  name="name-order"
-                  type="text"
-                  required
-                />
-              </label>
-              <label className="order-modal__form-btn">
-                <input
-                  placeholder="Surname"
-                  className="order-modal__label-input user-name"
-                  name="surname-order"
-                  type="text"
-                  required
-                />
-              </label>
-            </fieldset>
-            <h4 className="order-modal__form-title">Email</h4>
-            <label className="order-modal__form-btn">
-              <input
-                placeholder="Email"
-                className="order-modal__label-input"
-                name="email-subscribe"
-                type="email"
-                pattern="([A-z0-9]+@[a-z]+\.[a-z]{2,3})"
-                required
-              />
-            </label>
-            <h4 className="order-modal__form-title">Phone number</h4>
-            <label className="order-modal__form-btn">
-              <input
-                placeholder="Phone number"
-                className="order-modal__label-input"
-                name="phone-order"
-                type="tel"
-                pattern="\+[0-9]{12}"
-                required
-              />
-            </label>
-            <h4 className="order-modal__form-title">Comment</h4>
-            <label className="order-modal__form-btn">
-              <textarea
-                placeholder="Enter text"
-                className="order-modal__form-text"
-                name="text-order"
-              />
-            </label>
-            {error && <p className="order-modal__error">{error}</p>}
-            <Button
-              variant="primary"
-              className="order-modal__btn"
-              type="submit"
-              disabled={isSubmitting || items.length === 0}
-            >
-              {isSubmitting ? 'Redirecting to payment...' : 'Pay with Stripe'}
-            </Button>
-          </form>
+          <Formik
+            initialValues={initialValues}
+            validationSchema={orderFormSchema}
+            onSubmit={handleSubmit}
+          >
+            {({ errors, touched, isSubmitting }) => (
+              <Form className="order-modal__form" noValidate>
+                <h4 className="order-modal__form-title">Personal information</h4>
+                <fieldset className="order-modal__fieldset">
+                  <div className="form-field form-field--inline">
+                    <label className="order-modal__form-btn">
+                      <Field
+                        placeholder="Name"
+                        className="order-modal__label-input user-name"
+                        name="name"
+                        type="text"
+                        maxLength={50}
+                      />
+                    </label>
+                    <FormError
+                      message={touched.name && errors.name ? errors.name : ''}
+                    />
+                  </div>
+                  <div className="form-field form-field--inline">
+                    <label className="order-modal__form-btn">
+                      <Field
+                        placeholder="Surname"
+                        className="order-modal__label-input user-name"
+                        name="surname"
+                        type="text"
+                        maxLength={50}
+                      />
+                    </label>
+                    <FormError
+                      message={
+                        touched.surname && errors.surname ? errors.surname : ''
+                      }
+                    />
+                  </div>
+                </fieldset>
+                <h4 className="order-modal__form-title">Email</h4>
+                <div className="form-field">
+                  <label className="order-modal__form-btn">
+                    <Field
+                      placeholder="Email"
+                      className="order-modal__label-input"
+                      name="email"
+                      type="email"
+                      maxLength={100}
+                    />
+                  </label>
+                  <FormError
+                    message={touched.email && errors.email ? errors.email : ''}
+                  />
+                </div>
+                <h4 className="order-modal__form-title">Phone number</h4>
+                <div className="form-field">
+                  <label className="order-modal__form-btn">
+                    <Field
+                      placeholder="Phone number"
+                      className="order-modal__label-input"
+                      name="phone"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={13}
+                    />
+                  </label>
+                  <FormError
+                    message={touched.phone && errors.phone ? errors.phone : ''}
+                  />
+                </div>
+                <h4 className="order-modal__form-title">Comment</h4>
+                <div className="form-field">
+                  <label className="order-modal__form-btn">
+                    <Field
+                      as="textarea"
+                      placeholder="Enter text"
+                      className="order-modal__form-text"
+                      name="comment"
+                      maxLength={300}
+                    />
+                  </label>
+                  <FormError
+                    message={
+                      touched.comment && errors.comment ? errors.comment : ''
+                    }
+                  />
+                </div>
+                {submitError && (
+                  <p className="order-modal__error">{submitError}</p>
+                )}
+                <Button
+                  variant="primary"
+                  className="order-modal__btn"
+                  type="submit"
+                  disabled={isSubmitting || items.length === 0}
+                >
+                  {isSubmitting
+                    ? 'Redirecting to payment...'
+                    : 'Pay with Stripe'}
+                </Button>
+              </Form>
+            )}
+          </Formik>
         </div>
       </div>
     </div>

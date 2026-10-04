@@ -190,6 +190,20 @@
   flex-direction: column;
 }
 
+.order-modal__form > .form-field,
+.order-modal__fieldset .form-field {
+  margin-bottom: 18px;
+}
+
+.order-modal__form > .form-field:last-of-type {
+  margin-bottom: 0;
+}
+
+.order-modal__form .form-field .order-modal__label-input,
+.order-modal__form .form-field .order-modal__form-text {
+  margin-bottom: 0;
+}
+
 .order-modal__fieldset {
   border: none;
   padding: 0;

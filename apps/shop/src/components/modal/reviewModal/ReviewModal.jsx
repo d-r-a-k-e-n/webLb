@@ -1,42 +1,40 @@
 import Input from '../../ui/input/Input';
 import Button from '../../ui/button/Button';
+import FormError from '../../ui/formError/FormError';
 import Close from '../../../../public/icons/x-close.svg?react';
 import { responseService } from '../../../services/response.service';
 import { useToast } from '../../../context/ToastContext';
-
-import { useState, useRef } from 'react';
+import { Formik, Form, Field } from 'formik';
+import {
+  formatPhoneForApi,
+  reviewFormSchema,
+} from '../../../validation/formSchemas';
 
 import './reviewModal.css';
 
+const initialValues = {
+  name: '',
+  email: '',
+  phone: '',
+  text: '',
+};
+
 export default function ReviewModal({ isOpen, onClose }) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
 
-  const nameRef = useRef(null);
-  const emailRef = useRef(null);
-  const phoneRef = useRef(null);
-  const textRef = useRef(null);
-
-  const createResponse = async (event) => {
-    event.preventDefault();
-
-    if (isSubmitting) return;
-
-    setIsSubmitting(true);
-
+  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     try {
-      const data = {
-        name: nameRef.current.value,
-        email: emailRef.current.value,
-        phone: phoneRef.current.value,
-        text: textRef.current.value,
-      };
-
-      await responseService.create(data);
+      await responseService.create({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        phone: formatPhoneForApi(values.phone),
+        text: values.text.trim(),
+      });
       showToast({
         type: 'success',
         message: 'Your review has been sent successfully. Thank you!',
       });
+      resetForm();
       onClose();
     } catch (error) {
       console.error(error);
@@ -46,7 +44,7 @@ export default function ReviewModal({ isOpen, onClose }) {
           error.message || 'Failed to send your review. Please try again.',
       });
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
@@ -71,54 +69,77 @@ export default function ReviewModal({ isOpen, onClose }) {
             leave a review <br className="reviw-modal__br" />
             about <span className="title-accent">our chocolate</span>
           </h3>
-          <form
-            className="review-modal__form"
-            name="form"
-            onSubmit={createResponse}
+          <Formik
+            initialValues={initialValues}
+            validationSchema={reviewFormSchema}
+            onSubmit={handleSubmit}
           >
-            <Input
-              placeholder="Name"
-              name="name-review"
-              type="text"
-              required={true}
-              ref={nameRef}
-            />
+            {({ errors, touched, isSubmitting }) => (
+              <Form className="review-modal__form" name="form" noValidate>
+                <div className="form-field">
+                  <Field
+                    as={Input}
+                    placeholder="Name"
+                    name="name"
+                    type="text"
+                    maxLength={50}
+                  />
+                  <FormError
+                    message={touched.name && errors.name ? errors.name : ''}
+                  />
+                </div>
 
-            <Input
-              placeholder="Enter your email"
-              name="email-review"
-              type="email"
-              pattern="([A-z0-9]+@[a-z]+\.[a-z]{2,3})"
-              required={true}
-              ref={emailRef}
-            />
+                <div className="form-field">
+                  <Field
+                    as={Input}
+                    placeholder="Enter your email"
+                    name="email"
+                    type="email"
+                    maxLength={100}
+                  />
+                  <FormError
+                    message={touched.email && errors.email ? errors.email : ''}
+                  />
+                </div>
 
-            <Input
-              placeholder="Phone number"
-              name="phone-review"
-              type="tel"
-              pattern="\+[0-9]{12}"
-              required={true}
-              ref={phoneRef}
-            />
+                <div className="form-field">
+                  <Field
+                    as={Input}
+                    placeholder="Phone number"
+                    name="phone"
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={13}
+                  />
+                  <FormError
+                    message={touched.phone && errors.phone ? errors.phone : ''}
+                  />
+                </div>
 
-            <textarea
-              placeholder="Enter text"
-              className="review-modal__form-text"
-              name="text-review"
-              required
-              ref={textRef}
-            />
+                <div className="form-field">
+                  <Field
+                    as="textarea"
+                    placeholder="Enter text"
+                    className="review-modal__form-text"
+                    name="text"
+                    maxLength={500}
+                  />
+                  <FormError
+                    message={touched.text && errors.text ? errors.text : ''}
+                  />
+                </div>
 
-            <Button
-              variant="primary"
-              className="review-modal__btn"
-              type="submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'Sending...' : 'Submit'}
-            </Button>
-          </form>
+                <Button
+                  variant="primary"
+                  className="review-modal__btn"
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Sending...' : 'Submit'}
+                </Button>
+              </Form>
+            )}
+          </Formik>
         </div>
       </div>
     </div>

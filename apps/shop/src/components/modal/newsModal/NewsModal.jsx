@@ -1,33 +1,31 @@
 import './news-modal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
+import FormError from '../../ui/formError/FormError';
 import { mailerService } from '../../../services/mailer.service';
 import { useToast } from '../../../context/ToastContext';
-import { useState } from 'react';
+import { Formik, Form, Field } from 'formik';
+import { newsFormSchema } from '../../../validation/formSchemas';
+
+const initialValues = {
+  email: '',
+};
 
 export default function NewsModal({ isOpen, onClose }) {
-  const [email, setEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
 
   const onBackdropClick = (event) => {
     if (event.target.classList.contains('news-modal__backdrop')) onClose();
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    if (isSubmitting || !email.trim()) return;
-
-    setIsSubmitting(true);
-
+  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     try {
-      await mailerService.sendMail({ email: email.trim() });
+      await mailerService.sendMail({ email: values.email.trim() });
       showToast({
         type: 'success',
         message: 'You have successfully subscribed to our newsletter.',
       });
-      setEmail('');
+      resetForm();
       onClose();
     } catch (error) {
       console.error(error);
@@ -39,7 +37,7 @@ export default function NewsModal({ isOpen, onClose }) {
           'Subscription failed. Please try again.',
       });
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
@@ -62,32 +60,38 @@ export default function NewsModal({ isOpen, onClose }) {
             Explore our <span className="title-accent">new chocolate</span>{' '}
             first!
           </h3>
-          <form
-            className="news-modal__form"
-            name="form"
+          <Formik
+            initialValues={initialValues}
+            validationSchema={newsFormSchema}
             onSubmit={handleSubmit}
           >
-            <label className="news-modal__form-btn">
-              <input
-                placeholder="Enter your email"
-                className="news-modal__label-input"
-                name="email-subscribe"
-                type="email"
-                pattern="([A-z0-9]+@[a-z]+\.[a-z]{2,3})"
-                required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            </label>
-            <Button
-              variant="primary"
-              className="news-modal__btn"
-              type="submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'Sending...' : 'Submit'}
-            </Button>
-          </form>
+            {({ errors, touched, isSubmitting }) => (
+              <Form className="news-modal__form" name="form" noValidate>
+                <div className="form-field form-field--news">
+                  <label className="news-modal__form-btn">
+                    <Field
+                      placeholder="Enter your email"
+                      className="news-modal__label-input"
+                      name="email"
+                      type="email"
+                      maxLength={100}
+                    />
+                  </label>
+                  <FormError
+                    message={touched.email && errors.email ? errors.email : ''}
+                  />
+                </div>
+                <Button
+                  variant="primary"
+                  className="news-modal__btn"
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Sending...' : 'Submit'}
+                </Button>
+              </Form>
+            )}
+          </Formik>
         </div>
       </div>
     </div>

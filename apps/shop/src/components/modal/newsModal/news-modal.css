@@ -62,6 +62,8 @@
 
 .news-modal__form {
   display: flex;
+  position: relative;
+  align-items: flex-start;
 }
 
 .news-modal__btn {
