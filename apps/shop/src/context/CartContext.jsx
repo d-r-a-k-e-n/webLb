@@ -11,10 +11,21 @@ export const CART_STORAGE_KEY = "cart";
 
 const CartContext = createContext(null);
 
+function normalizeCartItem(item) {
+  const giftBox = Boolean(item.giftBox);
+  return {
+    ...item,
+    giftBox,
+    cartId: item.cartId ?? `${item.id}:${giftBox ? "gift" : "standard"}`,
+  };
+}
+
 function loadCartFromStorage() {
   try {
     const saved = localStorage.getItem(CART_STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed.map(normalizeCartItem) : [];
   } catch {
     return [];
   }
@@ -29,33 +40,38 @@ export function CartProvider({ children }) {
   }, [items]);
 
   const addToCart = useCallback((product) => {
+    const giftBox = Boolean(product.giftBox);
+    const cartId = `${product.id}:${giftBox ? "gift" : "standard"}`;
+
     setItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find((item) => item.cartId === cartId);
 
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id
+          item.cartId === cartId
             ? { ...item, quantity: item.quantity + 1 }
             : item,
         );
       }
 
-      return [...prev, { ...product, quantity: 1 }];
+      return [...prev, { ...product, giftBox, cartId, quantity: 1 }];
     });
   }, []);
 
-  const removeFromCart = useCallback((id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+  const removeFromCart = useCallback((cartId) => {
+    setItems((prev) => prev.filter((item) => item.cartId !== cartId));
   }, []);
 
-  const updateQuantity = useCallback((id, quantity) => {
+  const updateQuantity = useCallback((cartId, quantity) => {
     if (quantity <= 0) {
-      setItems((prev) => prev.filter((item) => item.id !== id));
+      setItems((prev) => prev.filter((item) => item.cartId !== cartId));
       return;
     }
 
     setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, quantity } : item)),
+      prev.map((item) =>
+        item.cartId === cartId ? { ...item, quantity } : item,
+      ),
     );
   }, []);
 

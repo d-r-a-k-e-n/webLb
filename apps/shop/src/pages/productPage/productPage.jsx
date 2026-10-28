@@ -23,9 +23,11 @@ export default function ProductPage() {
   const { addToCart, openCart } = useCart();
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [giftBox, setGiftBox] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setGiftBox(false);
   }, [id]);
 
   useEffect(() => {
@@ -106,6 +108,37 @@ export default function ProductPage() {
             <p className="product-page__price">
               {(product.price / 100).toFixed(2)} $
             </p>
+
+            <fieldset className="product-page__packaging">
+              <legend className="product-page__packaging-legend">
+                Packaging
+              </legend>
+              <div
+                className="product-page__packaging-options"
+                role="radiogroup"
+                aria-label="Packaging"
+              >
+                <button
+                  type="button"
+                  className={`product-page__packaging-option${giftBox ? '' : ' product-page__packaging-option--active'}`}
+                  role="radio"
+                  aria-checked={!giftBox}
+                  onClick={() => setGiftBox(false)}
+                >
+                  Standard
+                </button>
+                <button
+                  type="button"
+                  className={`product-page__packaging-option${giftBox ? ' product-page__packaging-option--active' : ''}`}
+                  role="radio"
+                  aria-checked={giftBox}
+                  onClick={() => setGiftBox(true)}
+                >
+                  Gift box
+                </button>
+              </div>
+            </fieldset>
+
             <Button
               onClick={() => {
                 addToCart({
@@ -115,6 +148,7 @@ export default function ProductPage() {
                   description: product.description,
                   price: product.price,
                   priceId: product.priceId,
+                  giftBox,
                 });
                 openCart();
               }}
