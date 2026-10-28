@@ -66,7 +66,16 @@ export default function OrderModal() {
       setIsSubmitting(true);
 
       const { url } = await checkoutService.createSession({
-        items: items.map(({ priceId, quantity }) => ({ priceId, quantity })),
+        items: items.map(
+          ({ id, priceId, quantity, name, price, giftBox }) => ({
+            id,
+            priceId,
+            quantity,
+            name,
+            price,
+            giftBox: Boolean(giftBox),
+          }),
+        ),
         customer,
         successUrl: `${window.location.origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
         cancelUrl: `${window.location.origin}/?checkout=cancel`,

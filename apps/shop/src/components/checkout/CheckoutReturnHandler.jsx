@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
-import { useCart } from "../../context/CartContext";
-import PaymentResultModal from "../modal/paymentResultModal/PaymentResultModal";
+import { useEffect, useState } from 'react';
+import { useCart } from '../../context/CartContext';
+import { checkoutService } from '../../services/checkout.service';
+import PaymentResultModal from '../modal/paymentResultModal/PaymentResultModal';
 
 export default function CheckoutReturnHandler() {
   const { clearCart } = useCart();
@@ -8,20 +9,27 @@ export default function CheckoutReturnHandler() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const checkoutStatus = params.get("checkout");
+    const checkoutStatus = params.get('checkout');
+    const sessionId = params.get('session_id');
 
     if (!checkoutStatus) return;
 
-    if (checkoutStatus === "success") {
+    window.history.replaceState({}, '', window.location.pathname);
+
+    if (checkoutStatus === 'success') {
       clearCart();
-      setPaymentStatus("success");
+      setPaymentStatus('success');
+
+      if (sessionId) {
+        checkoutService.confirmSession(sessionId).catch((error) => {
+          console.error('Failed to save paid order:', error);
+        });
+      }
     }
 
-    if (checkoutStatus === "cancel") {
-      setPaymentStatus("cancel");
+    if (checkoutStatus === 'cancel') {
+      setPaymentStatus('cancel');
     }
-
-    window.history.replaceState({}, "", window.location.pathname);
   }, [clearCart]);
 
   return (
