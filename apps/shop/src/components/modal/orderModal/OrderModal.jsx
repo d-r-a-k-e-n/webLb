@@ -46,12 +46,20 @@ export default function OrderModal() {
     }
 
     const formData = new FormData(event.currentTarget);
+    const giftNotes = items
+      .filter((item) => item.giftBox)
+      .map((item) => `${item.name} ×${item.quantity}`)
+      .join('; ');
+    const userComment = String(formData.get('text-order') || '').trim();
+    const packagingNote = giftNotes
+      ? `Gift box: ${giftNotes}`
+      : 'Packaging: standard';
     const customer = {
       name: formData.get('name-order'),
       surname: formData.get('surname-order'),
       email: formData.get('email-subscribe'),
       phone: formData.get('phone-order'),
-      comment: formData.get('text-order'),
+      comment: [userComment, packagingNote].filter(Boolean).join(' | '),
     };
 
     try {
@@ -106,7 +114,7 @@ export default function OrderModal() {
             ) : (
               <ul className="order-modal__cart-list">
                 {items.map((item) => (
-                  <li key={item.id} className="order-modal__cart-item">
+                  <li key={item.cartId} className="order-modal__cart-item">
                     <img
                       className="order-modal__cart-img"
                       src={item.image}
@@ -114,6 +122,9 @@ export default function OrderModal() {
                     />
                     <div className="order-modal__cart-info">
                       <p className="order-modal__cart-name">{item.name}</p>
+                      <p className="order-modal__cart-packaging">
+                        {item.giftBox ? 'Gift box' : 'Standard packaging'}
+                      </p>
                       <p className="order-modal__cart-price">
                         {formatPrice(item.price)}
                       </p>
@@ -123,7 +134,7 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity - 1)
+                          updateQuantity(item.cartId, item.quantity - 1)
                         }
                         aria-label={`Decrease quantity of ${item.name}`}
                       >
@@ -136,7 +147,7 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity + 1)
+                          updateQuantity(item.cartId, item.quantity + 1)
                         }
                         aria-label={`Increase quantity of ${item.name}`}
                       >
@@ -149,7 +160,7 @@ export default function OrderModal() {
                     <Button
                       variant="icon"
                       className="order-modal__remove-btn"
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => removeFromCart(item.cartId)}
                       aria-label={`Remove ${item.name} from cart`}
                     >
                       <Close className="order-modal__remove-icon" />
