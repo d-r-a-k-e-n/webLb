@@ -1,0 +1,100 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(ellipse at top left, rgba(253, 146, 34, 0.18), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(30, 24, 35, 0.12), transparent 50%),
+    var(--light-color);
+}
+
+.auth-page__card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 12px 40px rgba(17, 17, 17, 0.08);
+}
+
+.auth-page__logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+
+.auth-page__title {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 117%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.auth-page__subtitle {
+  margin: 0 0 28px;
+  text-align: center;
+  color: rgba(17, 17, 17, 0.6);
+  font-size: 14px;
+  line-height: 150%;
+}
+
+.auth-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.auth-page__field .review-modal__label-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-page__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-page__submit-error {
+  margin: 0;
+  text-align: center;
+  color: #c0392b;
+  font-size: 13px;
+  line-height: 140%;
+}
+
+.auth-page__footer {
+  margin: 24px 0 0;
+  text-align: center;
+  color: rgba(17, 17, 17, 0.7);
+  font-size: 14px;
+}
+
+.auth-page__link {
+  color: var(--accent-color);
+  font-weight: 600;
+  transition: opacity 0.3s;
+}
+
+.auth-page__link:hover {
+  opacity: 0.8;
+}
+
+@media screen and (min-width: 768px) {
+  .auth-page__card {
+    padding: 40px 36px;
+  }
+
+  .auth-page__title {
+    font-size: 28px;
+  }
+
+  .auth-page__field .review-modal__label-input {
+    width: 100%;
+  }
+}

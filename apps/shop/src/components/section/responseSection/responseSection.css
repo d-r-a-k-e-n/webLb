@@ -19,6 +19,13 @@
 .response-section__list {
   margin-bottom: 32px;
   padding-left: 0;
+  list-style: none;
+}
+
+.response-section .swiper-container,
+.response-section .swiper {
+  width: 100%;
+  min-width: 0;
 }
 
 .response-section__btn {
@@ -33,6 +40,10 @@
 .response-section .swiper-slide {
   overflow: visible;
   height: auto;
+}
+
+.response-section__item {
+  width: 100%;
 }
 
 .response-section__no-response {
@@ -53,17 +64,11 @@
 
   .response-section__list {
     margin-bottom: 40px;
-    display: flex;
-    gap: 16px;
   }
 }
 
 @media screen and (min-width: 1140px) {
   .response-section {
     margin-bottom: 128px;
-  }
-
-  .response-section__list {
-    gap: 28px;
   }
 }

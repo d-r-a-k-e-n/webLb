@@ -43,46 +43,44 @@ export default function ResponseSection() {
         <h2 className="response-section__title">
           <span className="title-accent">chocolate</span> is loved
         </h2>
-        <div className="swiper-container">
-          <ul className="response-section__list">
-            {isLoading ? (
-              <Swiper
-                breakpoints={{
-                  1140: { slidesPerView: 3, spaceBetween: 28 },
-                  768: { slidesPerView: 2, spaceBetween: 16 },
-                  375: { slidesPerView: 1, spaceBetween: 10 },
-                }}
-              >
-                {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-                  <SwiperSlide key={`response-skeleton-${index}`}>
-                    <ResponseCardSkeleton />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            ) : responseData.length > 0 ? (
-              <Swiper
-                modules={[Autoplay]}
-                breakpoints={{
-                  1140: { slidesPerView: 3, spaceBetween: 28 },
-                  768: { slidesPerView: 2, spaceBetween: 16 },
-                  375: { slidesPerView: 1, spaceBetween: 10 },
-                }}
-                autoplay={{
-                  delay: 5000,
-                  disableOnInteraction: false,
-                  pauseOnMouseEnter: true,
-                }}
-              >
-                {responseData.map((element) => (
-                  <SwiperSlide key={element._id}>
-                    <ResponseCard name={element.name} text={element.text} />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            ) : (
-              <p className="response-section__no-response">No response</p>
-            )}
-          </ul>
+        <div className="response-section__list">
+          {isLoading ? (
+            <Swiper
+              breakpoints={{
+                1140: { slidesPerView: 3, spaceBetween: 28 },
+                768: { slidesPerView: 2, spaceBetween: 16 },
+                375: { slidesPerView: 1, spaceBetween: 10 },
+              }}
+            >
+              {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+                <SwiperSlide key={`response-skeleton-${index}`}>
+                  <ResponseCardSkeleton />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : responseData.length > 0 ? (
+            <Swiper
+              modules={[Autoplay]}
+              breakpoints={{
+                1140: { slidesPerView: 3, spaceBetween: 28 },
+                768: { slidesPerView: 2, spaceBetween: 16 },
+                375: { slidesPerView: 1, spaceBetween: 10 },
+              }}
+              autoplay={{
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+            >
+              {responseData.map((element) => (
+                <SwiperSlide key={element._id}>
+                  <ResponseCard name={element.name} text={element.text} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <p className="response-section__no-response">No response</p>
+          )}
         </div>
         <Button
           variant="outline"

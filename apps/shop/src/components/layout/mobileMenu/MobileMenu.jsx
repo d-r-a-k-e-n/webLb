@@ -6,7 +6,7 @@ import Instagram from "../../../../public/icons/instagram.svg?react";
 import Twitter from "../../../../public/icons/twitter.svg?react";
 import Button from "../../ui/button/Button";
 
-export default function MobileMenu({ active, setActive }) {
+export default function MobileMenu({ active, setActive, onLogout }) {
   return (
     <div
       className={active ? 'mobile-menu active' : 'mobile-menu'}
@@ -20,6 +20,18 @@ export default function MobileMenu({ active, setActive }) {
         <Close className="mobile-menu__icon" />
       </Button>
       <Menu className={'menu mobile__menu'} />
+      {onLogout && (
+        <Button
+          variant="outline"
+          className="mobile-menu__logout-btn"
+          onClick={(event) => {
+            event.stopPropagation();
+            onLogout();
+          }}
+        >
+          Log out
+        </Button>
+      )}
       <div className="mobile-menu__social ">
         <a href="https://instagram.com" target="_blank">
           <Instagram className="mobile-menu__icon" />

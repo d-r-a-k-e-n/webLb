@@ -3,11 +3,14 @@
 }
 
 .products-section__list {
-  display: flex;
-  gap: 16px;
   margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.products-section .swiper {
+  width: 100%;
+  min-width: 0;
 }
 
 .products-section__title {

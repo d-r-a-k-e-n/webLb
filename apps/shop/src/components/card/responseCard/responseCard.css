@@ -1,6 +1,7 @@
 .response-section__item {
   position: relative;
   text-align: center;
+  width: 100%;
   max-width: 360px;
   height: 200px;
   border: 1px solid rgba(17, 17, 17, 0.1);
@@ -8,6 +9,7 @@
   padding: 40px 19px 24px;
   background-color: #fff;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .response-section__item-img {

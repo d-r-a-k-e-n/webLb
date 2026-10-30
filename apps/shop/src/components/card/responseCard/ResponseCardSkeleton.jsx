@@ -3,7 +3,7 @@ import "../../ui/skeleton/skeleton.css";
 
 export default function ResponseCardSkeleton() {
   return (
-    <li className="skeleton-response-card">
+    <div className="skeleton-response-card">
       <Skeleton
         width={80}
         height={80}
@@ -26,6 +26,6 @@ export default function ResponseCardSkeleton() {
         height={12}
         className="skeleton-response-card__text"
       />
-    </li>
+    </div>
   );
 }

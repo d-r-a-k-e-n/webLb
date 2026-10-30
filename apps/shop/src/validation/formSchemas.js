@@ -88,6 +88,35 @@ export const newsFormSchema = Yup.object({
     .matches(EMAIL_REGEX, 'Email is incorrect'),
 });
 
+const emailField = Yup.string()
+  .trim()
+  .required('Email is a required field')
+  .max(100, 'Email must be at most 100 characters')
+  .matches(EMAIL_REGEX, 'Email is incorrect');
+
+const passwordField = Yup.string()
+  .required('Password is a required field')
+  .min(6, 'Password must be at least 6 characters')
+  .max(64, 'Password must be at most 64 characters');
+
+export const loginFormSchema = Yup.object({
+  email: emailField,
+  password: passwordField,
+});
+
+export const registerFormSchema = Yup.object({
+  name: Yup.string()
+    .trim()
+    .required('Name is a required field')
+    .max(50, 'Name must be at most 50 characters')
+    .matches(NAME_REGEX, 'Name must not contain special characters or digits'),
+  email: emailField,
+  password: passwordField,
+  confirmPassword: Yup.string()
+    .required('Confirm password is a required field')
+    .oneOf([Yup.ref('password')], 'Passwords must match'),
+});
+
 export const formatPhoneForApi = (phone) => {
   const digits = String(phone).replace(/\D/g, '');
   return `+${digits}`;

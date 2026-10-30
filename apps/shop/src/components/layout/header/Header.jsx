@@ -7,24 +7,45 @@ import Twitter from "../../../../public/icons/twitter.svg?react";
 import Burger from "../../../../public/icons/menu.svg?react";
 import Cart from '../../../../public/icons/cart.svg?react';
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { selectTotalQuantity } from "../../../redux/reducers";
 import Button from "../../ui/button/Button";
+import { clearAuth, getUserEmail } from "../../../utils/authStorage";
 
 export default function Header() {
   const [menuActive, setMenuActive] = useState(false);
   const totalQuantity = useSelector(selectTotalQuantity);
+  const navigate = useNavigate();
+  const userEmail = getUserEmail();
+
+  const handleLogout = () => {
+    clearAuth();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <header className="header">
       <div className="container">
         <nav className="nav">
-          <a className="logo" href="#home">
+          <Link className="logo" to="/">
             <img className="logo" src={logo} alt="Logo Simply chocolate" />
-          </a>
+          </Link>
           <Menu className={'menu header__menu'} />
           <div className="header__actions">
+            {userEmail && (
+              <span className="header__user" title={userEmail}>
+                {userEmail}
+              </span>
+            )}
+            <Button
+              variant="outline"
+              className="header__logout-btn"
+              onClick={handleLogout}
+              aria-label="Log out"
+            >
+              Log out
+            </Button>
             <Link
               to="/cart"
               className="header__cart-btn"
@@ -53,7 +74,11 @@ export default function Header() {
             <Burger />
           </Button>
 
-          <MobileMenu active={menuActive} setActive={setMenuActive} />
+          <MobileMenu
+            active={menuActive}
+            setActive={setMenuActive}
+            onLogout={handleLogout}
+          />
         </nav>
       </div>
     </header>

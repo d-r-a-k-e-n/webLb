@@ -37,6 +37,18 @@
   cursor: pointer;
 }
 
+.mobile-menu__logout-btn {
+  margin-top: 28px;
+  color: var(--light-color);
+  border-color: var(--light-color);
+}
+
+.mobile-menu__logout-btn:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--light-color);
+}
+
 @media screen and (min-width: 768px) {
   .mobile-menu {
     padding: 156px 85px;
