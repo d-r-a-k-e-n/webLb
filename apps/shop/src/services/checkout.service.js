@@ -10,4 +10,9 @@ export const checkoutService = {
     });
     return data;
   },
+
+  confirmSession: async (sessionId) => {
+    const { data } = await api.post('/checkout/confirm', { sessionId });
+    return data;
+  },
 };

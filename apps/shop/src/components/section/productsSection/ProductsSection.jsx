@@ -1,20 +1,21 @@
 import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import ProductCard from '../../card/productCard/ProductCard';
 import ProductCardSkeleton from '../../card/productCard/ProductCardSkeleton';
 import './productsSection.css';
 import 'swiper/css';
-import { useCart } from '../../../context/CartContext';
 import { useProducts } from '../../../context/ProductsContext';
+import { addToCart, openCart } from '../../../redux/actions';
 import Button from '../../ui/button/Button';
-import { useNavigate } from 'react-router-dom';
 
 const SKELETON_COUNT = 4;
 
 export default function ProductsSection() {
   const { products, isLoading } = useProducts();
-  const { addToCart, openCart } = useCart();
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   return (
@@ -57,15 +58,17 @@ export default function ProductsSection() {
                       prise={product.price}
                       to={`/products/${product.id}`}
                       onBuy={() => {
-                        addToCart({
-                          id: product.id,
-                          name: product.name,
-                          image: product.image,
-                          description: product.description,
-                          price: product.price,
-                          priceId: product.priceId,
-                        });
-                        openCart();
+                        dispatch(
+                          addToCart({
+                            id: product.id,
+                            name: product.name,
+                            image: product.image,
+                            description: product.description,
+                            price: product.price,
+                            priceId: product.priceId,
+                          }),
+                        );
+                        dispatch(openCart());
                       }}
                     />
                   </SwiperSlide>

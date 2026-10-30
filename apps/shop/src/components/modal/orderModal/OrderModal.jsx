@@ -1,10 +1,20 @@
 import { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
+import { useDispatch, useSelector } from 'react-redux';
 import './orderModal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
 import FormError from '../../ui/formError/FormError';
-import { useCart } from '../../../context/CartContext';
+import {
+  closeCart,
+  removeFromCart,
+  updateQuantity,
+} from '../../../redux/actions';
+import {
+  selectCartItems,
+  selectIsCartOpen,
+  selectTotalPrice,
+} from '../../../redux/reducers';
 import { useToast } from '../../../context/ToastContext';
 import { checkoutService } from '../../../services/checkout.service';
 import {
@@ -25,19 +35,17 @@ const initialValues = {
 };
 
 export default function OrderModal() {
-  const {
-    items,
-    isCartOpen,
-    closeCart,
-    updateQuantity,
-    removeFromCart,
-    totalPrice,
-  } = useCart();
+  const dispatch = useDispatch();
+  const items = useSelector(selectCartItems);
+  const isCartOpen = useSelector(selectIsCartOpen);
+  const totalPrice = useSelector(selectTotalPrice);
   const [submitError, setSubmitError] = useState('');
   const { showToast } = useToast();
 
   const onBackdropClick = (event) => {
-    if (event.target.classList.contains('order-modal__backdrop')) closeCart();
+    if (event.target.classList.contains('order-modal__backdrop')) {
+      dispatch(closeCart());
+    }
   };
 
   const handleSubmit = async (values, { setSubmitting }) => {
@@ -59,17 +67,35 @@ export default function OrderModal() {
       return;
     }
 
+    const giftNotes = items
+      .filter((item) => item.giftBox)
+      .map((item) => `${item.name} ×${item.quantity}`)
+      .join('; ');
+    const userComment = values.comment.trim();
+    const packagingNote = giftNotes
+      ? `Gift box: ${giftNotes}`
+      : 'Packaging: standard';
+
     const customer = {
       name: values.name.trim(),
       surname: values.surname.trim(),
       email: values.email.trim(),
       phone: formatPhoneForApi(values.phone),
-      comment: values.comment.trim(),
+      comment: [userComment, packagingNote].filter(Boolean).join(' | '),
     };
 
     try {
       const { url } = await checkoutService.createSession({
-        items: items.map(({ priceId, quantity }) => ({ priceId, quantity })),
+        items: items.map(
+          ({ id, priceId, quantity, name, price, giftBox }) => ({
+            id,
+            priceId,
+            quantity,
+            name,
+            price,
+            giftBox: Boolean(giftBox),
+          }),
+        ),
         customer,
         successUrl: `${window.location.origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
         cancelUrl: `${window.location.origin}/?checkout=cancel`,
@@ -100,7 +126,7 @@ export default function OrderModal() {
         <Button
           variant="icon"
           className="order-modal__close-btn"
-          onClick={closeCart}
+          onClick={() => dispatch(closeCart())}
           aria-label="Close cart"
         >
           <Close className="order-modal__icon" />
@@ -117,7 +143,7 @@ export default function OrderModal() {
             ) : (
               <ul className="order-modal__cart-list">
                 {items.map((item) => (
-                  <li key={item.id} className="order-modal__cart-item">
+                  <li key={item.cartId} className="order-modal__cart-item">
                     <img
                       className="order-modal__cart-img"
                       src={item.image}
@@ -125,6 +151,9 @@ export default function OrderModal() {
                     />
                     <div className="order-modal__cart-info">
                       <p className="order-modal__cart-name">{item.name}</p>
+                      <p className="order-modal__cart-packaging">
+                        {item.giftBox ? 'Gift box' : 'Standard packaging'}
+                      </p>
                       <p className="order-modal__cart-price">
                         {formatPrice(item.price)}
                       </p>
@@ -134,7 +163,9 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity - 1)
+                          dispatch(
+                            updateQuantity(item.cartId, item.quantity - 1),
+                          )
                         }
                         aria-label={`Decrease quantity of ${item.name}`}
                       >
@@ -147,7 +178,9 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity + 1)
+                          dispatch(
+                            updateQuantity(item.cartId, item.quantity + 1),
+                          )
                         }
                         aria-label={`Increase quantity of ${item.name}`}
                       >
@@ -160,7 +193,7 @@ export default function OrderModal() {
                     <Button
                       variant="icon"
                       className="order-modal__remove-btn"
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => dispatch(removeFromCart(item.cartId))}
                       aria-label={`Remove ${item.name} from cart`}
                     >
                       <Close className="order-modal__remove-icon" />

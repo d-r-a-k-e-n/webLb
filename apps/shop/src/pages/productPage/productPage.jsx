@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import Button from '../../components/ui/button/Button';
-import { useCart } from '../../context/CartContext';
+import { addToCart, openCart } from '../../redux/actions';
 import { productService } from '../../services/product.service';
 import './productPage.css';
 import Loader from '../../components/ui/loader/Loader';
@@ -20,12 +21,14 @@ function normalizeProduct(product) {
 
 export default function ProductPage() {
   const { id } = useParams();
-  const { addToCart, openCart } = useCart();
+  const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [giftBox, setGiftBox] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setGiftBox(false);
   }, [id]);
 
   useEffect(() => {
@@ -67,6 +70,8 @@ export default function ProductPage() {
 
         {isLoading ? (
           <Loader />
+        ) : !product ? (
+          <p className="product-page__status">Product not found.</p>
         ) : (
           <div className="product-page__content">
             {product.image ? (
@@ -86,17 +91,51 @@ export default function ProductPage() {
               <p className="product-page__price">
                 {(product.price / 100).toFixed(2)} $
               </p>
+
+              <fieldset className="product-page__packaging">
+                <legend className="product-page__packaging-legend">
+                  Packaging
+                </legend>
+                <div
+                  className="product-page__packaging-options"
+                  role="radiogroup"
+                  aria-label="Packaging"
+                >
+                  <button
+                    type="button"
+                    className={`product-page__packaging-option${giftBox ? '' : ' product-page__packaging-option--active'}`}
+                    role="radio"
+                    aria-checked={!giftBox}
+                    onClick={() => setGiftBox(false)}
+                  >
+                    Standard
+                  </button>
+                  <button
+                    type="button"
+                    className={`product-page__packaging-option${giftBox ? ' product-page__packaging-option--active' : ''}`}
+                    role="radio"
+                    aria-checked={giftBox}
+                    onClick={() => setGiftBox(true)}
+                  >
+                    Gift box
+                  </button>
+                </div>
+              </fieldset>
+
               <Button
                 onClick={() => {
-                  addToCart({
-                    id: product.id,
-                    name: product.name,
-                    image: product.image,
-                    description: product.description,
-                    price: product.price,
-                    priceId: product.priceId,
-                  });
-                  openCart();
+                  dispatch(
+                    addToCart({
+                      id: product.id,
+                      name: product.name,
+                      image: product.image,
+                      description: product.description,
+                      price: product.price,
+                      priceId: product.priceId,
+                      giftBox,
+                    }),
+                  );
+                  dispatch(openCart());
                 }}
               >
                 Buy
