@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useCart } from '../../context/CartContext';
+import { useDispatch } from 'react-redux';
+import { clearCart } from '../../redux/actions';
 import { checkoutService } from '../../services/checkout.service';
 import PaymentResultModal from '../modal/paymentResultModal/PaymentResultModal';
 
 export default function CheckoutReturnHandler() {
-  const { clearCart } = useCart();
+  const dispatch = useDispatch();
   const [paymentStatus, setPaymentStatus] = useState(null);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export default function CheckoutReturnHandler() {
     window.history.replaceState({}, '', window.location.pathname);
 
     if (checkoutStatus === 'success') {
-      clearCart();
+      dispatch(clearCart());
       setPaymentStatus('success');
 
       if (sessionId) {
@@ -30,7 +31,7 @@ export default function CheckoutReturnHandler() {
     if (checkoutStatus === 'cancel') {
       setPaymentStatus('cancel');
     }
-  }, [clearCart]);
+  }, [dispatch]);
 
   return (
     <PaymentResultModal

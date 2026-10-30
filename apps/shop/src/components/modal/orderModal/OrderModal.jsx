@@ -1,8 +1,18 @@
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import './orderModal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
-import { useCart } from '../../../context/CartContext';
+import {
+  closeCart,
+  removeFromCart,
+  updateQuantity,
+} from '../../../redux/actions';
+import {
+  selectCartItems,
+  selectIsCartOpen,
+  selectTotalPrice,
+} from '../../../redux/reducers';
 import { useToast } from '../../../context/ToastContext';
 import { checkoutService } from '../../../services/checkout.service';
 
@@ -11,20 +21,18 @@ function formatPrice(cents) {
 }
 
 export default function OrderModal() {
-  const {
-    items,
-    isCartOpen,
-    closeCart,
-    updateQuantity,
-    removeFromCart,
-    totalPrice,
-  } = useCart();
+  const dispatch = useDispatch();
+  const items = useSelector(selectCartItems);
+  const isCartOpen = useSelector(selectIsCartOpen);
+  const totalPrice = useSelector(selectTotalPrice);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const { showToast } = useToast();
 
   const onBackdropClick = (event) => {
-    if (event.target.classList.contains('order-modal__backdrop')) closeCart();
+    if (event.target.classList.contains('order-modal__backdrop')) {
+      dispatch(closeCart());
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -106,7 +114,7 @@ export default function OrderModal() {
         <Button
           variant="icon"
           className="order-modal__close-btn"
-          onClick={closeCart}
+          onClick={() => dispatch(closeCart())}
           aria-label="Close cart"
         >
           <Close className="order-modal__icon" />
@@ -143,7 +151,9 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.cartId, item.quantity - 1)
+                          dispatch(
+                            updateQuantity(item.cartId, item.quantity - 1),
+                          )
                         }
                         aria-label={`Decrease quantity of ${item.name}`}
                       >
@@ -156,7 +166,9 @@ export default function OrderModal() {
                         variant="icon"
                         className="order-modal__quantity-btn"
                         onClick={() =>
-                          updateQuantity(item.cartId, item.quantity + 1)
+                          dispatch(
+                            updateQuantity(item.cartId, item.quantity + 1),
+                          )
                         }
                         aria-label={`Increase quantity of ${item.name}`}
                       >
@@ -169,7 +181,7 @@ export default function OrderModal() {
                     <Button
                       variant="icon"
                       className="order-modal__remove-btn"
-                      onClick={() => removeFromCart(item.cartId)}
+                      onClick={() => dispatch(removeFromCart(item.cartId))}
                       aria-label={`Remove ${item.name} from cart`}
                     >
                       <Close className="order-modal__remove-icon" />

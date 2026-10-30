@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import Button from '../../components/ui/button/Button';
-import { useCart } from '../../context/CartContext';
+import { addToCart, openCart } from '../../redux/actions';
 import { productService } from '../../services/product.service';
 import './productPage.css';
 import Loader from '../../components/ui/loader/Loader';
@@ -20,7 +21,7 @@ function normalizeProduct(product) {
 
 export default function ProductPage() {
   const { id } = useParams();
-  const { addToCart, openCart } = useCart();
+  const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [giftBox, setGiftBox] = useState(false);
@@ -123,16 +124,18 @@ export default function ProductPage() {
 
               <Button
                 onClick={() => {
-                  addToCart({
-                    id: product.id,
-                    name: product.name,
-                    image: product.image,
-                    description: product.description,
-                    price: product.price,
-                    priceId: product.priceId,
-                    giftBox,
-                  });
-                  openCart();
+                  dispatch(
+                    addToCart({
+                      id: product.id,
+                      name: product.name,
+                      image: product.image,
+                      description: product.description,
+                      price: product.price,
+                      priceId: product.priceId,
+                      giftBox,
+                    }),
+                  );
+                  dispatch(openCart());
                 }}
               >
                 Buy

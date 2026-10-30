@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import ProductCard from '../../components/card/productCard/ProductCard';
 import Loader from '../../components/ui/loader/Loader';
 import '../../components/section/productsSection/productsSection.css';
-import { useCart } from '../../context/CartContext';
+import { addToCart, openCart } from '../../redux/actions';
 import { productService } from '../../services/product.service';
 import './catalogPage.css';
 
@@ -36,7 +37,7 @@ function matchesSearch(product, query) {
 }
 
 export default function CatalogPage() {
-  const { addToCart, openCart } = useCart();
+  const dispatch = useDispatch();
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -143,15 +144,17 @@ export default function CatalogPage() {
                 prise={product.price}
                 to={`/products/${product.id}`}
                 onBuy={() => {
-                  addToCart({
-                    id: product.id,
-                    name: product.name,
-                    image: product.image,
-                    description: product.description,
-                    price: product.price,
-                    priceId: product.priceId,
-                  });
-                  openCart();
+                  dispatch(
+                    addToCart({
+                      id: product.id,
+                      name: product.name,
+                      image: product.image,
+                      description: product.description,
+                      price: product.price,
+                      priceId: product.priceId,
+                    }),
+                  );
+                  dispatch(openCart());
                 }}
               />
             ))}

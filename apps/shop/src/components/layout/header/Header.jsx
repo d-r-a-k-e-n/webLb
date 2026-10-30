@@ -7,12 +7,14 @@ import Twitter from "../../../../public/icons/twitter.svg?react";
 import Burger from "../../../../public/icons/menu.svg?react";
 import Cart from '../../../../public/icons/cart.svg?react';
 import { useState } from "react";
-import { useCart } from "../../../context/CartContext";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { selectTotalQuantity } from "../../../redux/reducers";
 import Button from "../../ui/button/Button";
 
 export default function Header() {
   const [menuActive, setMenuActive] = useState(false);
-  const { openCart, totalQuantity } = useCart();
+  const totalQuantity = useSelector(selectTotalQuantity);
 
   return (
     <header className="header">
@@ -23,17 +25,16 @@ export default function Header() {
           </a>
           <Menu className={'menu header__menu'} />
           <div className="header__actions">
-            <Button
-              variant="icon"
+            <Link
+              to="/cart"
               className="header__cart-btn"
-              onClick={openCart}
               aria-label="Open cart"
             >
               <Cart className="header__cart-icon" strokeWidth="1.5" />
               {totalQuantity > 0 && (
                 <span className="header__cart-count">{totalQuantity}</span>
               )}
-            </Button>
+            </Link>
             <div className="social">
               <a href="https://instagram.com" target="_blank">
                 <Instagram className="social__icon" />
