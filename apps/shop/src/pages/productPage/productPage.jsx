@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import Button from '../../components/ui/button/Button';
-import { addToCart, openCart } from '../../redux/actions';
+import { addToCart, openCart } from '../../redux/cartSlice';
 import { productService } from '../../services/product.service';
 import './productPage.css';
 import Loader from '../../components/ui/loader/Loader';

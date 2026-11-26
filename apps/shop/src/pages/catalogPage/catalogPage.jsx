@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import ProductCard from '../../components/card/productCard/ProductCard';
 import Loader from '../../components/ui/loader/Loader';
 import '../../components/section/productsSection/productsSection.css';
-import { addToCart, openCart } from '../../redux/actions';
+import { addToCart, openCart } from '../../redux/cartSlice';
 import { productService } from '../../services/product.service';
 import './catalogPage.css';
 

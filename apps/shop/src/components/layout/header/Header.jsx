@@ -9,7 +9,7 @@ import Cart from '../../../../public/icons/cart.svg?react';
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { selectTotalQuantity } from "../../../redux/reducers";
+import { selectTotalQuantity } from "../../../redux/cartSlice";
 import Button from "../../ui/button/Button";
 
 export default function Header() {

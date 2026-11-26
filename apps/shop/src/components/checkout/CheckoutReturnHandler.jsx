@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { clearCart } from '../../redux/actions';
+import { clearCart } from '../../redux/cartSlice';
 import { checkoutService } from '../../services/checkout.service';
 import PaymentResultModal from '../modal/paymentResultModal/PaymentResultModal';
 

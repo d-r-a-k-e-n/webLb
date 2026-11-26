@@ -2,7 +2,8 @@ import Input from '../../ui/input/Input';
 import Button from '../../ui/button/Button';
 import Close from '../../../../public/icons/x-close.svg?react';
 import { responseService } from '../../../services/response.service';
-import { useToast } from '../../../context/ToastContext';
+import { showToast } from '../../../redux/toastSlice';
+import { useDispatch } from 'react-redux';
 
 import { useState, useRef } from 'react';
 
@@ -10,7 +11,7 @@ import './reviewModal.css';
 
 export default function ReviewModal({ isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { showToast } = useToast();
+  const dispatch = useDispatch();
 
   const nameRef = useRef(null);
   const emailRef = useRef(null);
@@ -33,18 +34,22 @@ export default function ReviewModal({ isOpen, onClose }) {
       };
 
       await responseService.create(data);
-      showToast({
-        type: 'success',
-        message: 'Your review has been sent successfully. Thank you!',
-      });
+      dispatch(
+        showToast({
+          type: 'success',
+          message: 'Your review has been sent successfully. Thank you!',
+        }),
+      );
       onClose();
     } catch (error) {
       console.error(error);
-      showToast({
-        type: 'error',
-        message:
-          error.message || 'Failed to send your review. Please try again.',
-      });
+      dispatch(
+        showToast({
+          type: 'error',
+          message:
+            error.message || 'Failed to send your review. Please try again.',
+        }),
+      );
     } finally {
       setIsSubmitting(false);
     }

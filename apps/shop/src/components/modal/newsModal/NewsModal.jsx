@@ -2,13 +2,14 @@ import './news-modal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
 import { mailerService } from '../../../services/mailer.service';
-import { useToast } from '../../../context/ToastContext';
+import { showToast } from '../../../redux/toastSlice';
+import { useDispatch } from 'react-redux';
 import { useState } from 'react';
 
 export default function NewsModal({ isOpen, onClose }) {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { showToast } = useToast();
+  const dispatch = useDispatch();
 
   const onBackdropClick = (event) => {
     if (event.target.classList.contains('news-modal__backdrop')) onClose();
@@ -23,21 +24,25 @@ export default function NewsModal({ isOpen, onClose }) {
 
     try {
       await mailerService.sendMail({ email: email.trim() });
-      showToast({
-        type: 'success',
-        message: 'You have successfully subscribed to our newsletter.',
-      });
+      dispatch(
+        showToast({
+          type: 'success',
+          message: 'You have successfully subscribed to our newsletter.',
+        }),
+      );
       setEmail('');
       onClose();
     } catch (error) {
       console.error(error);
-      showToast({
-        type: 'error',
-        message:
-          error.response?.data?.message ||
-          error.message ||
-          'Subscription failed. Please try again.',
-      });
+      dispatch(
+        showToast({
+          type: 'error',
+          message:
+            error.response?.data?.message ||
+            error.message ||
+            'Subscription failed. Please try again.',
+        }),
+      );
     } finally {
       setIsSubmitting(false);
     }

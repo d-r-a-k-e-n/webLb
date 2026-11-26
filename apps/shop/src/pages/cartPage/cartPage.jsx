@@ -7,11 +7,9 @@ import {
   openCart,
   removeFromCart,
   updateQuantity,
-} from '../../redux/actions';
-import {
   selectCartItems,
   selectTotalPrice,
-} from '../../redux/reducers';
+} from '../../redux/cartSlice';
 import './cartPage.css';
 
 function formatPrice(cents) {

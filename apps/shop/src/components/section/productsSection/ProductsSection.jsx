@@ -1,20 +1,24 @@
 import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import ProductCard from '../../card/productCard/ProductCard';
 import ProductCardSkeleton from '../../card/productCard/ProductCardSkeleton';
 import './productsSection.css';
 import 'swiper/css';
-import { useProducts } from '../../../context/ProductsContext';
-import { addToCart, openCart } from '../../../redux/actions';
+import {
+  selectProducts,
+  selectProductsLoading,
+} from '../../../redux/productsSlice';
+import { addToCart, openCart } from '../../../redux/cartSlice';
 import Button from '../../ui/button/Button';
 
 const SKELETON_COUNT = 4;
 
 export default function ProductsSection() {
-  const { products, isLoading } = useProducts();
+  const products = useSelector(selectProducts);
+  const isLoading = useSelector(selectProductsLoading);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 

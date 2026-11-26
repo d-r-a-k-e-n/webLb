@@ -7,13 +7,11 @@ import {
   closeCart,
   removeFromCart,
   updateQuantity,
-} from '../../../redux/actions';
-import {
   selectCartItems,
   selectIsCartOpen,
   selectTotalPrice,
-} from '../../../redux/reducers';
-import { useToast } from '../../../context/ToastContext';
+} from '../../../redux/cartSlice';
+import { showToast } from '../../../redux/toastSlice';
 import { checkoutService } from '../../../services/checkout.service';
 
 function formatPrice(cents) {
@@ -27,7 +25,6 @@ export default function OrderModal() {
   const totalPrice = useSelector(selectTotalPrice);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const { showToast } = useToast();
 
   const onBackdropClick = (event) => {
     if (event.target.classList.contains('order-modal__backdrop')) {
@@ -97,10 +94,12 @@ export default function OrderModal() {
         submitError.message ||
         'Failed to start payment. Please try again.';
       setError(message);
-      showToast({
-        type: 'error',
-        message,
-      });
+      dispatch(
+        showToast({
+          type: 'error',
+          message,
+        }),
+      );
     } finally {
       setIsSubmitting(false);
     }
