@@ -5,6 +5,7 @@ import './orderModal.css';
 import Close from '../../../../public/icons/x-close.svg?react';
 import Button from '../../ui/button/Button';
 import FormError from '../../ui/formError/FormError';
+import PhoneInput from '../../ui/phoneInput/PhoneInput';
 import {
   closeCart,
   removeFromCart,
@@ -272,12 +273,9 @@ export default function OrderModal() {
                 <div className="form-field">
                   <label className="order-modal__form-btn">
                     <Field
-                      placeholder="Phone number"
+                      as={PhoneInput}
                       className="order-modal__label-input"
                       name="phone"
-                      type="tel"
-                      inputMode="numeric"
-                      maxLength={13}
                     />
                   </label>
                   <FormError

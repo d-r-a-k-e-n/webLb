@@ -88,6 +88,42 @@ export const newsFormSchema = Yup.object({
     .matches(EMAIL_REGEX, 'Email is incorrect'),
 });
 
+export const formatPhoneMask = (value) => {
+  let digits = String(value ?? '').replace(/\D/g, '');
+
+  if (digits.startsWith('380')) {
+    digits = digits.slice(3);
+  } else if (digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+
+  digits = digits.slice(0, 9);
+
+  if (!digits) {
+    return '';
+  }
+
+  let result = '+380';
+
+  if (digits.length > 0) {
+    result += ` (${digits.slice(0, 2)}`;
+  }
+  if (digits.length >= 2) {
+    result += ')';
+  }
+  if (digits.length > 2) {
+    result += ` ${digits.slice(2, 5)}`;
+  }
+  if (digits.length > 5) {
+    result += `-${digits.slice(5, 7)}`;
+  }
+  if (digits.length > 7) {
+    result += `-${digits.slice(7, 9)}`;
+  }
+
+  return result;
+};
+
 export const formatPhoneForApi = (phone) => {
   const digits = String(phone).replace(/\D/g, '');
   return `+${digits}`;

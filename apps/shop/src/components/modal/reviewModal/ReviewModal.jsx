@@ -1,4 +1,5 @@
 import Input from '../../ui/input/Input';
+import PhoneInput from '../../ui/phoneInput/PhoneInput';
 import Button from '../../ui/button/Button';
 import FormError from '../../ui/formError/FormError';
 import Close from '../../../../public/icons/x-close.svg?react';
@@ -104,12 +105,9 @@ export default function ReviewModal({ isOpen, onClose }) {
 
                 <div className="form-field">
                   <Field
-                    as={Input}
-                    placeholder="Phone number"
+                    as={PhoneInput}
+                    className="review-modal__label-input"
                     name="phone"
-                    type="tel"
-                    inputMode="numeric"
-                    maxLength={13}
                   />
                   <FormError
                     message={touched.phone && errors.phone ? errors.phone : ''}
